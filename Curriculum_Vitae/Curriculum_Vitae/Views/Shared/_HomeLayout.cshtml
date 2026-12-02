@@ -1,0 +1,54 @@
+﻿<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - منصة التوظيف</title>
+    <!-- استدعاء أيقونات FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+    <!-- استدعاء ملف الـ CSS من مجلد wwwroot -->
+    <link rel="stylesheet" href="~/css/style.css" asp-append-version="true" />
+</head>
+@RenderBody();
+<body>
+    <!-- الخلفية المنحنية والفقاعات المطابقة للصورة -->
+    <div class="bg-blob-shape"></div>
+    <div class="bg-bubble-1"></div>
+    <div class="bg-bubble-2"></div>
+
+    <!-- الهيدر الموحد -->
+    <header>
+        <nav class="main-navbar">
+            <a asp-controller="Home" asp-action="Index" class="brand-logo">
+                <i class="fa-solid fa-briefcase" style="color: #2EB6B8;"></i> مسار<span>التوظيف</span>
+            </a>
+
+            <ul class="nav-links">
+                <li><a asp-controller="Home" asp-action="Index">الرئيسية</a></li>
+                <li><a asp-controller="Jobs" asp-action="Apply">التقديم على وظيفة</a></li>
+                <li><a asp-controller="Jobs" asp-action="Create">إضافة وظيفة</a></li>
+                <li><a asp-controller="Account" asp-action="Login" class="btn-navy">تسجيل الدخول</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- محتوى كل واجهة من الواجهات الأربع سيظهر هنا -->
+    <main class="main-container">
+        @RenderBody()
+    </main>
+
+    <!-- الفوتر الموحد -->
+    <footer class="main-footer">
+        <div class="social-icons">
+            <a href="#"><i class="fa-brands fa-instagram"></i></a>
+            <a href="#"><i class="fa-brands fa-twitter"></i></a>
+            <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+        </div>
+        <div>جميع الحقوق محفوظة &copy; 2026 - منصة مسار التوظيف</div>
+    </footer>
+
+    <!-- استدعاء ملف الجافاسكريبت من مجلد wwwroot -->
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

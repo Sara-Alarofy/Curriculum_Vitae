@@ -1,0 +1,58 @@
+﻿@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+@{
+    Layout ="_HomeLayout";
+}
+
+<div class="hero-grid">
+    <!-- القسم النصي -->
+    <div>
+        <h1 class="hero-title">ابـدأ مـسـارك<br />الـمـهـنـي الـيـوم</h1>
+        <p class="hero-desc">
+            منصة متكاملة تربط الكفاءات المتميزة بأفضل الفرص الوظيفية. سواء كنت تبحث عن وظيفة أحلامك أو ترغب في استقطاب أفضل المواهب لشركتك، نحن هنا لدعمك.
+        </p>
+        <div style="display: flex; gap: 15px; flex-wrap: wrap;">
+            <a asp-controller="Jobs" asp-action="Apply" class="btn-teal">تقدم لوظيفة الآن</a>
+            <a asp-controller="Jobs" asp-action="Create" class="btn-navy">أعلن عن وظيفة</a>
+        </div>
+    </div>
+
+    <!-- الرسم التوضيحي بنفس ألوان وتفاصيل الصورة -->
+    <div style="position: relative; text-align: center;">
+        <span class="decor-plus" style="top: 10px; right: 20px;">+</span>
+        <span class="decor-circle" style="top: -15px; left: 30px;"></span>
+        <span class="decor-plus" style="bottom: 20px; left: 10px;">+</span>
+
+        <svg viewBox="0 0 500 380" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg">
+            <!-- إطار الشاشة الرئيسي -->
+            <rect x="40" y="30" width="420" height="290" rx="24" fill="#2EB6B8" />
+            <rect x="55" y="45" width="390" height="260" rx="16" fill="#FFFFFF" />
+
+            <!-- عناصر داخل الشاشة -->
+            <rect x="80" y="75" width="140" height="110" rx="10" fill="#EBF6FA" />
+            <circle cx="115" cy="145" r="14" fill="none" stroke="#2EB6B8" stroke-width="5" />
+            <text x="185" y="110" fill="#F5B841" font-size="24" font-weight="bold">+</text>
+
+            <!-- بطاقة صفراء -->
+            <rect x="190" y="65" width="130" height="50" rx="8" fill="#F5B841" transform="rotate(-5 190 65)" />
+            <line x1="205" y1="80" x2="290" y2="75" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" />
+
+            <!-- بطاقة برتقالية -->
+            <rect x="335" y="65" width="85" height="85" rx="8" fill="#E86A33" />
+            <circle cx="360" cy="90" r="10" fill="none" stroke="#F5B841" stroke-width="4" />
+
+            <!-- خطوط أفقية -->
+            <rect x="240" y="140" width="180" height="22" rx="6" fill="#5A8DEE" />
+            <rect x="240" y="172" width="130" height="14" rx="5" fill="#CBEAF6" />
+
+            <!-- بطاقة ملف شخصي -->
+            <rect x="330" y="205" width="90" height="80" rx="8" fill="#CBEAF6" />
+            <circle cx="375" cy="232" r="14" fill="#FFFFFF" />
+            <path d="M352 272 C352 255, 398 255, 398 272" fill="#FFFFFF" />
+
+            <!-- قاعدة الشاشة -->
+            <rect x="20" y="320" width="460" height="16" rx="8" fill="#1D2B4F" />
+        </svg>
+    </div>
+</div>

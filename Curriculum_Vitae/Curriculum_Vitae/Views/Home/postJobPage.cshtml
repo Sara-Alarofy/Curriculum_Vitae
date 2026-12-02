@@ -1,0 +1,42 @@
+﻿@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+@{
+    Layout = "_HomeLayout";
+}
+
+<div class="theme-card">
+    <span class="decor-plus" style="top: 20px; left: 25px;">+</span>
+    <span class="decor-circle" style="bottom: 20px; right: 25px;"></span>
+
+    <div style="text-align: center; margin-bottom: 30px;">
+        <div style="width: 65px; height: 65px; background: #EBF6FA; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; margin-bottom: 12px;">
+            <i class="fa-solid fa-user-lock" style="font-size: 1.8rem; color: #2EB6B8;"></i>
+        </div>
+        <h2 style="font-size: 1.8rem; font-weight: 800;">تسجيل الدخول</h2>
+        <p style="color: var(--text-muted); font-size: 0.95rem;">أهلاً بعودتك! يرجى إدخال بيانات حسابك للمتابعة</p>
+    </div>
+
+    <form asp-controller="Account" asp-action="Login" method="post" class="mvc-validated-form">
+        <div class="form-group">
+            <label for="Email">البريد الإلكتروني</label>
+            <input type="email" id="Email" name="Email" class="form-control" placeholder="name@example.com" required />
+        </div>
+
+        <div class="form-group">
+            <label for="Password">كلمة المرور</label>
+            <input type="password" id="Password" name="Password" class="form-control" placeholder="••••••••" required />
+        </div>
+
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 25px; font-size: 0.9rem;">
+            <label style="display: flex; align-items: center; gap: 6px; cursor: pointer;">
+                <input type="checkbox" name="RememberMe" /> تذكرني
+            </label>
+            <a href="#" style="color: var(--teal-primary); text-decoration: none; font-weight: 600;">نسيت كلمة المرور؟</a>
+        </div>
+
+        <button type="submit" class="btn-navy" style="width: 100%; padding: 14px; font-size: 1.05rem;">
+            دخول إلى الحساب
+        </button>
+    </form>
+</div>

@@ -1,0 +1,68 @@
+﻿@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+@{
+    Layout = "_HomeLayout";
+}
+
+<div class="theme-card wide-card">
+    <span class="decor-plus" style="bottom: 25px; left: 30px;">+</span>
+    <span class="decor-circle" style="top: 25px; left: 35px;"></span>
+
+    <div style="text-align: center; margin-bottom: 30px;">
+        <h2 style="font-size: 1.8rem; font-weight: 800;">نشر إعلان وظيفي جديد</h2>
+        <p style="color: var(--text-muted);">أدخل تفاصيل الشاغر الوظيفي لاستقبال طلبات المرشحين</p>
+    </div>
+
+    <form asp-controller="Jobs" asp-action="Create" method="post" class="mvc-validated-form">
+        <div class="form-row">
+            <div class="form-group">
+                <label for="Title">المسمى الوظيفي</label>
+                <input type="text" id="Title" name="Title" class="form-control" placeholder="مثال: مطور تطبيقات .NET" required />
+            </div>
+
+            <div class="form-group">
+                <label for="CompanyName">اسم الشركة / الجهة</label>
+                <input type="text" id="CompanyName" name="CompanyName" class="form-control" placeholder="أدخل اسم المؤسسة" required />
+            </div>
+        </div>
+
+        <div class="form-row">
+            <div class="form-group">
+                <label for="Location">موقع العمل</label>
+                <input type="text" id="Location" name="Location" class="form-control" placeholder="مثال: بنغازي / عن بُعد" required />
+            </div>
+
+            <div class="form-group">
+                <label for="JobType">نوع الدوام</label>
+                <select id="JobType" name="JobType" class="form-control" required>
+                    <option value="FullTime">دوام كامل</option>
+                    <option value="PartTime">دوام جزئي</option>
+                    <option value="Remote">عمل عن بُعد</option>
+                    <option value="Contract">عقد مؤقت</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="form-row">
+            <div class="form-group">
+                <label for="SalaryRange">الراتب المتوقع (اختياري)</label>
+                <input type="text" id="SalaryRange" name="SalaryRange" class="form-control" placeholder="مثال: 2500 - 3500 د.ل" />
+            </div>
+
+            <div class="form-group">
+                <label for="Deadline">آخر موعد للتقديم</label>
+                <input type="date" id="Deadline" name="Deadline" class="form-control" required />
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label for="Description">الوصف الوظيفي والمتطلبات</label>
+            <textarea id="Description" name="Description" rows="4" class="form-control" placeholder="اذكر المهام الوظيفية، المؤهلات العلمية، والمهارات المطلوبة..." required></textarea>
+        </div>
+
+        <button type="submit" class="btn-navy" style="width: 100%; padding: 14px; font-size: 1.05rem;">
+            نشر الوظيفة الآن
+        </button>
+    </form>
+</div>

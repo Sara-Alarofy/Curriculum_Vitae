@@ -31,16 +31,24 @@ build_property._RazorSourceGeneratorDebug =
 build_property.EffectiveAnalysisLevelStyle = 10.0
 build_property.EnableCodeStyleSeverity = 
 
-[D:/Curriculum_Vitae/Curriculum_Vitae/Curriculum_Vitae/Views/Home/Index.cshtml]
-build_metadata.AdditionalFiles.TargetPath = Vmlld3NcSG9tZVxJbmRleC5jc2h0bWw=
+[D:/Curriculum_Vitae/Curriculum_Vitae/Curriculum_Vitae/Views/Home/jobListedPage.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcSG9tZVxqb2JMaXN0ZWRQYWdlLmNzaHRtbA==
 build_metadata.AdditionalFiles.CssScope = 
 
-[D:/Curriculum_Vitae/Curriculum_Vitae/Curriculum_Vitae/Views/Home/Privacy.cshtml]
-build_metadata.AdditionalFiles.TargetPath = Vmlld3NcSG9tZVxQcml2YWN5LmNzaHRtbA==
+[D:/Curriculum_Vitae/Curriculum_Vitae/Curriculum_Vitae/Views/Home/loginPage.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcSG9tZVxsb2dpblBhZ2UuY3NodG1s
 build_metadata.AdditionalFiles.CssScope = 
 
-[D:/Curriculum_Vitae/Curriculum_Vitae/Curriculum_Vitae/Views/Shared/Error.cshtml]
-build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXEVycm9yLmNzaHRtbA==
+[D:/Curriculum_Vitae/Curriculum_Vitae/Curriculum_Vitae/Views/Home/postJobPage.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcSG9tZVxwb3N0Sm9iUGFnZS5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/Curriculum_Vitae/Curriculum_Vitae/Curriculum_Vitae/Views/Home/welcomePage.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcSG9tZVx3ZWxjb21lUGFnZS5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/Curriculum_Vitae/Curriculum_Vitae/Curriculum_Vitae/Views/Shared/_HomeLayout.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXF9Ib21lTGF5b3V0LmNzaHRtbA==
 build_metadata.AdditionalFiles.CssScope = 
 
 [D:/Curriculum_Vitae/Curriculum_Vitae/Curriculum_Vitae/Views/Shared/_ValidationScriptsPartial.cshtml]
@@ -54,7 +62,3 @@ build_metadata.AdditionalFiles.CssScope =
 [D:/Curriculum_Vitae/Curriculum_Vitae/Curriculum_Vitae/Views/_ViewStart.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcX1ZpZXdTdGFydC5jc2h0bWw=
 build_metadata.AdditionalFiles.CssScope = 
-
-[D:/Curriculum_Vitae/Curriculum_Vitae/Curriculum_Vitae/Views/Shared/_Layout.cshtml]
-build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXF9MYXlvdXQuY3NodG1s
-build_metadata.AdditionalFiles.CssScope = b-hn3i9wr4gz

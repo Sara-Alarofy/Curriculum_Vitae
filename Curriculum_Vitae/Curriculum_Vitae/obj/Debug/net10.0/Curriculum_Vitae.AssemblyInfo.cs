@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("Curriculum_Vitae")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+06b3c14424ae59562fd1be1658c45e09cc664d7c")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+b0f9a541721c96663dc9a393997c4bf380ff27a3")]
 [assembly: System.Reflection.AssemblyProductAttribute("Curriculum_Vitae")]
 [assembly: System.Reflection.AssemblyTitleAttribute("Curriculum_Vitae")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
