@@ -1,0 +1,295 @@
+﻿@{
+    Layout = "_seekerLayout";
+}
+
+
+<style>
+    /* تنسيقات إضافية خاصة بصفحة متابعة الطلبات بنفس ألوان الثيم */
+    .stats-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 14px;
+        margin-bottom: 28px;
+    }
+
+    .stat-box {
+        background: #F4FBFE;
+        border: 2px solid #DCEEF5;
+        border-radius: 16px;
+        padding: 16px;
+        text-align: center;
+        transition: 0.25s;
+    }
+
+        .stat-box:hover {
+            transform: translateY(-3px);
+        }
+
+    .stat-number {
+        font-size: 1.7rem;
+        font-weight: 800;
+        display: block;
+        margin-bottom: 4px;
+    }
+
+    .stat-label {
+        font-size: 0.88rem;
+        color: var(--text-muted);
+        font-weight: 600;
+    }
+
+    .filter-tabs {
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+        justify-content: center;
+        margin-bottom: 24px;
+    }
+
+    .filter-btn {
+        background: #FFFFFF;
+        border: 2px solid #DCEEF5;
+        color: #1D2B4F;
+        padding: 8px 18px;
+        border-radius: 50px;
+        font-weight: 700;
+        font-size: 0.9rem;
+        cursor: pointer;
+        transition: 0.2s;
+    }
+
+        .filter-btn.active,
+        .filter-btn:hover {
+            background: #1D2B4F;
+            color: #FFFFFF;
+            border-color: #1D2B4F;
+        }
+
+    .status-card {
+        background: #FFFFFF;
+        border: 2px solid #EBF6FA;
+        border-radius: 18px;
+        padding: 20px 24px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 16px;
+        transition: 0.25s;
+    }
+
+        .status-card:hover {
+            border-color: #2EB6B8;
+            box-shadow: 0 8px 20px rgba(29, 43, 79, 0.06);
+        }
+
+    /* شارات الحالات */
+    .badge-status {
+        padding: 7px 16px;
+        border-radius: 50px;
+        font-weight: 800;
+        font-size: 0.88rem;
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+    }
+
+    .status-accepted {
+        background: #E4F8F0;
+        color: #0F7B53;
+        border: 1.5px solid #9EE2C7;
+    }
+
+    .status-pending {
+        background: #FFF7E6;
+        color: #B27600;
+        border: 1.5px solid #F5B841;
+    }
+
+    .status-rejected {
+        background: #FDECEC;
+        color: #B42318;
+        border: 1.5px solid #F7B4B0;
+    }
+
+    @@media (max-width: 768px) {
+        .stats-grid {
+            grid-template-columns: repeat(2, 1fr);
+        }
+    }
+</style>
+
+<div class="theme-card wide-card" style="max-width: 920px;">
+    <span class="decor-plus" style="top: 22px; left: 28px;">+</span>
+    <span class="decor-circle" style="top: 22px; right: 28px;"></span>
+
+    <!-- رأس الصفحة -->
+    <div style="text-align: center; margin-bottom: 28px;">
+        <div style="width: 65px; height: 65px; background: #EBF6FA; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; margin-bottom: 12px;">
+            <i class="fa-solid fa-clipboard-check" style="font-size: 1.8rem; color: #2EB6B8;"></i>
+        </div>
+        <h2 style="font-size: 1.85rem; font-weight: 800; color: #1D2B4F;">متابعة حالة طلباتي</h2>
+        <p style="color: var(--text-muted); font-size: 0.95rem;">راقب مستجدات طلبات التوظيف التي قدّمت عليها أولاً بأول</p>
+    </div>
+
+    <!-- ملخص الإحصائيات -->
+    <div class="stats-grid">
+        <div class="stat-box">
+            <span class="stat-number" style="color: #1D2B4F;">3</span>
+            <span class="stat-label">إجمالي الطلبات</span>
+        </div>
+        <div class="stat-box" style="background: #F0FBF7; border-color: #C7EFE0;">
+            <span class="stat-number" style="color: #0F7B53;">1</span>
+            <span class="stat-label">مقبول</span>
+        </div>
+        <div class="stat-box" style="background: #FFFDF7; border-color: #FBE4B4;">
+            <span class="stat-number" style="color: #D48806;">1</span>
+            <span class="stat-label">معلق / قيد المراجعة</span>
+        </div>
+        <div class="stat-box" style="background: #FFF8F8; border-color: #FAD2D0;">
+            <span class="stat-number" style="color: #B42318;">1</span>
+            <span class="stat-label">مرفوض</span>
+        </div>
+    </div>
+
+    <!-- أزرار الفلترة حسب الحالة -->
+    <div class="filter-tabs">
+        <button type="button" class="filter-btn active" onclick="filterApplications('all', this)">الكل (3)</button>
+        <button type="button" class="filter-btn" onclick="filterApplications('accepted', this)">المقبولة</button>
+        <button type="button" class="filter-btn" onclick="filterApplications('pending', this)">المعلقة</button>
+        <button type="button" class="filter-btn" onclick="filterApplications('rejected', this)">المرفوضة</button>
+    </div>
+
+    <!-- قائمة الطلبات -->
+    <div id="applicationsContainer" style="display: flex; flex-direction: column; gap: 16px;">
+
+        <!-- طلب 1: مقبول -->
+        <div class="status-card" data-status="accepted">
+            <div style="display: flex; align-items: center; gap: 16px;">
+                <div style="width: 54px; height: 54px; border-radius: 14px; background: #E4F8F0; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+                    <i class="fa-solid fa-circle-check" style="font-size: 1.5rem; color: #0F7B53;"></i>
+                </div>
+                <div>
+                    <h3 style="font-size: 1.15rem; font-weight: 800; color: #1D2B4F; margin-bottom: 5px;">
+                        مطور برمجيات .NET MVC
+                    </h3>
+                    <div style="display: flex; gap: 14px; flex-wrap: wrap; font-size: 0.88rem; color: var(--text-muted);">
+                        <span><i class="fa-solid fa-building" style="color: #2EB6B8;"></i> شركة التقنية الحديثة</span>
+                        <span><i class="fa-solid fa-calendar-day" style="color: #F5B841;"></i> تاريخ التقديم: 2026/12/01</span>
+                    </div>
+                </div>
+            </div>
+
+            <div style="display: flex; align-items: center; gap: 12px; flex-wrap: wrap;">
+                <span class="badge-status status-accepted">
+                    <i class="fa-solid fa-check"></i> مقبول
+                </span>
+                <button type="button" class="btn-navy" style="padding: 9px 18px; font-size: 0.88rem;"
+                        onclick="showStatusNote('مطور برمجيات .NET MVC', 'مقبول', 'تهانينا! تم قبول طلبك مبدئياً، سيتواصل معك فريق الموارد البشرية لتحديد موعد المقابلة الشخصية.')">
+                    التفاصيل
+                </button>
+            </div>
+        </div>
+
+        <!-- طلب 2: معلق / قيد المراجعة -->
+        <div class="status-card" data-status="pending">
+            <div style="display: flex; align-items: center; gap: 16px;">
+                <div style="width: 54px; height: 54px; border-radius: 14px; background: #FFF7E6; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+                    <i class="fa-solid fa-hourglass-half" style="font-size: 1.5rem; color: #F5B841;"></i>
+                </div>
+                <div>
+                    <h3 style="font-size: 1.15rem; font-weight: 800; color: #1D2B4F; margin-bottom: 5px;">
+                        مصمم واجهات وتجربة مستخدم UI/UX
+                    </h3>
+                    <div style="display: flex; gap: 14px; flex-wrap: wrap; font-size: 0.88rem; color: var(--text-muted);">
+                        <span><i class="fa-solid fa-building" style="color: #2EB6B8;"></i> استوديو إبداع</span>
+                        <span><i class="fa-solid fa-calendar-day" style="color: #F5B841;"></i> تاريخ التقديم: 2026/12/03</span>
+                    </div>
+                </div>
+            </div>
+            <div style="display: flex; align-items: center; gap: 12px; flex-wrap: wrap;">
+                <span class="badge-status status-pending">
+                    <i class="fa-solid fa-clock"></i> معلق (قيد المراجعة)
+                </span>
+                <button type="button" class="btn-navy" style="padding: 9px 18px; font-size: 0.88rem;"
+                        onclick="showStatusNote('مصمم واجهات وتجربة مستخدم UI/UX', 'معلق (قيد المراجعة)', 'طلبك وصل بنجاح وهو حالياً قيد الفرز والتقييم من قبل لجنة التوظيف في الشركة.')">
+                    التفاصيل
+                </button>
+            </div>
+        </div>
+
+        <!-- طلب 3: مرفوض -->
+        <div class="status-card" data-status="rejected">
+            <div style="display: flex; align-items: center; gap: 16px;">
+                <div style="width: 54px; height: 54px; border-radius: 14px; background: #FDECEC; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+                    <i class="fa-solid fa-circle-xmark" style="font-size: 1.5rem; color: #B42318;"></i>
+                </div>
+                <div>
+                    <h3 style="font-size: 1.15rem; font-weight: 800; color: #1D2B4F; margin-bottom: 5px;">
+                        محلل نظم وقواعد بيانات
+                    </h3>
+                    <div style="display: flex; gap: 14px; flex-wrap: wrap; font-size: 0.88rem; color: var(--text-muted);">
+                        <span><i class="fa-solid fa-building" style="color: #2EB6B8;"></i> مصرف الأمان</span>
+                        <span><i class="fa-solid fa-calendar-day" style="color: #F5B841;"></i> تاريخ التقديم: 2026/11/25</span>
+                    </div>
+                </div>
+            </div>
+
+            <div style="display: flex; align-items: center; gap: 12px; flex-wrap: wrap;">
+                <span class="badge-status status-rejected">
+                    <i class="fa-solid fa-xmark"></i> مرفوض
+                </span>
+                <button type="button" class="btn-navy" style="padding: 9px 18px; font-size: 0.88rem;"
+                        onclick="showStatusNote('محلل نظم وقواعد بيانات', 'مرفوض', 'نشكرك على اهتمامك، تم اختيار مرشحين تتطابق خبراتهم بشكل أكبر مع متطلبات هذه الوظيفة الحالية.')">
+                    التفاصيل
+                </button>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<!-- نافذة منبثقة لعرض تفاصيل الرد من الشركة -->
+<div id="noteModal" style="display: none; position: fixed; inset: 0; background: rgba(29, 43, 79, 0.55); z-index: 999; align-items: center; justify-content: center; padding: 20px;">
+    <div class="theme-card" style="max-width: 480px; text-align: center;">
+        <h3 id="modalJobTitle" style="font-size: 1.35rem; font-weight: 800; color: #1D2B4F; margin-bottom: 10px;"></h3>
+        <p id="modalStatusBadge" style="font-weight: 800; color: #2EB6B8; margin-bottom: 16px;"></p>
+        <div style="background: #F4FBFE; border: 2px solid #DCEEF5; border-radius: 14px; padding: 16px; color: #1D2B4F; line-height: 1.7; margin-bottom: 22px;">
+            <p id="modalNoteText" style="margin: 0;"></p>
+        </div>
+        <button type="button" class="btn-teal" style="width: 100%;" onclick="closeNoteModal()">حسناً، إغلاق</button>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        function filterApplications(status, btn) {
+            // تحديث شكل الزر النشط
+            document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+
+            // إظهار أو إخفاء البطاقات حسب الحالة
+            const cards = document.querySelectorAll('.status-card');
+            cards.forEach(card => {
+                if (status === 'all' || card.getAttribute('data-status') === status) {
+                    card.style.display = 'flex';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+        function showStatusNote(title, status, note) {
+            document.getElementById('modalJobTitle').textContent = title;
+            document.getElementById('modalStatusBadge').textContent = 'حالة الطلب: ' + status;
+            document.getElementById('modalNoteText').textContent = note;
+            document.getElementById('noteModal').style.display = 'flex';
+        }
+
+        function closeNoteModal() {
+            document.getElementById('noteModal').style.display = 'none';
+        }
+    </script>
+}
+
+            
+

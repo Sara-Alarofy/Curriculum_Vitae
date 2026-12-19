@@ -1,0 +1,187 @@
+﻿@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+@model Curriculum_Vitae.Models.User
+@{
+    Layout = "_seekerLayout";
+}
+
+<div class="theme-card wide-card" style="max-width: 900px;">
+    <span class="decor-plus" style="top: 25px; left: 30px;">+</span>
+    <span class="decor-circle" style="top: 25px; right: 30px;"></span>
+
+    <!-- عنوان الصفحة -->
+    <div style="text-align: center; margin-bottom: 30px;">
+        <h2 style="font-size: 1.9rem; font-weight: 800; color: var(--navy-dark);">استكشف الفرص الوظيفية المتاحة</h2>
+        <p style="color: var(--text-muted);">ابحث عن الوظيفة المناسبة لمهاراتك وقدّم طلبك بكل سهولة</p>
+    </div>
+
+    <!-- شريط البحث والفلترة -->
+    <form asp-controller="Home" asp-action="jobListedPage" method="get" style="background: #F4FBFE; padding: 20px; border-radius: 18px; border: 2px solid #DCEEF5; margin-bottom: 30px;">
+        <div class="form-row" style="grid-template-columns: 1.5fr 1fr 1fr auto; align-items: end;">
+            <div class="form-group" style="margin-bottom: 0;">
+                <label for="searchKeyword">المسمى الوظيفي أو الكلمة المفتاحية</label>
+                <input type="text" id="searchKeyword" name="jobTitle" class="form-control" placeholder="مثال: مبرمج، مصمم، محاسب..." />
+            </div>
+
+            <div class="form-group" style="margin-bottom: 0;">
+                <label for="searchLocation">المدينة</label>
+                <input type="text" id="searchLocation" name="Location" class="form-control" placeholder="مثال: بنغازي" />
+            </div>
+
+            <div class="form-group" style="margin-bottom: 0;">
+                <label for="searchType">نوع الدوام</label>
+                <select id="searchType" name="WorkingHouer" class="form-control">
+                    <option value="">الكل</option>
+                    <option value="FullTime">دوام كامل</option>
+                    <option value="PartTime">دوام جزئي</option>
+                    <option value="Remote">عن بُعد</option>
+                </select>
+            </div>
+
+            <button type="submit" class="btn-navy" style="padding: 12px 24px; height: 48px;">
+                <i class="fa-solid fa-magnifying-glass"></i> بحث
+            </button>
+        </div>
+    </form>
+
+    <!-- قائمة بطاقات الوظائف المتاحة -->
+    <div id="jobsListContainer" style="display: flex; flex-direction: column; gap: 18px;">
+
+        <!-- بطاقة وظيفة 1 -->
+        <div class="job-item-card" style="background: #FFFFFF; border: 2px solid #EBF6FA; border-radius: 18px; padding: 22px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 15px; transition: 0.3s;">
+            <div style="display: flex; align-items: center; gap: 16px;">
+                <div style="width: 56px; height: 56px; border-radius: 14px; background: #EBF6FA; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+                    <i class="fa-solid fa-code" style="font-size: 1.5rem; color: #2EB6B8;"></i>
+                </div>
+                <div>
+                    <h3 class="job-title" style="font-size: 1.2rem; font-weight: 800; color: var(--navy-dark); margin-bottom: 6px;">
+                        مطور برمجيات .NET MVC
+                    </h3>
+                    <div style="display: flex; gap: 14px; flex-wrap: wrap; font-size: 0.9rem; color: var(--text-muted);">
+                        <span><i class="fa-solid fa-building" style="color: #2EB6B8;"></i> شركة التقنية الحديثة</span>
+                        <span class="job-loc"><i class="fa-solid fa-location-dot" style="color: #F5B841;"></i> بنغازي</span>
+                        <span><i class="fa-solid fa-clock" style="color: #1D2B4F;"></i> دوام كامل</span>
+                    </div>
+                </div>
+            </div>
+
+            <div style="display: flex; align-items: center; gap: 12px;">
+                <span style="background: #FFF7E6; color: var(--navy-dark); padding: 6px 14px; border-radius: 50px; font-weight: 700; font-size: 0.85rem;">
+                    3000 د.ل
+                </span>
+                <button type="button" class="btn-teal"
+                        onclick="openApplyModal('مطور برمجيات .NET MVC')">
+                    تقديم الآن
+                </button>
+            </div>
+        </div>
+
+        <!-- بطاقة وظيفة 2 -->
+        <div class="job-item-card" style="background: #FFFFFF; border: 2px solid #EBF6FA; border-radius: 18px; padding: 22px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 15px; transition: 0.3s;">
+            <div style="display: flex; align-items: center; gap: 16px;">
+                <div style="width: 56px; height: 56px; border-radius: 14px; background: #FFF7E6; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+                    <i class="fa-solid fa-pen-nib" style="font-size: 1.5rem; color: #F5B841;"></i>
+                </div>
+                <div>
+                    <h3 class="job-title" style="font-size: 1.2rem; font-weight: 800; color: var(--navy-dark); margin-bottom: 6px;">
+                        مصمم واجهات وتجربة مستخدم UI/UX
+                    </h3>
+                    <div style="display: flex; gap: 14px; flex-wrap: wrap; font-size: 0.9rem; color: var(--text-muted);">
+                        <span><i class="fa-solid fa-building" style="color: #2EB6B8;"></i> استوديو إبداع</span>
+                        <span class="job-loc"><i class="fa-solid fa-location-dot" style="color: #F5B841;"></i> عن بُعد</span>
+                        <span><i class="fa-solid fa-clock" style="color: #1D2B4F;"></i> دوام جزئي</span>
+                    </div>
+                </div>
+            </div>
+
+            <div style="display: flex; align-items: center; gap: 12px;">
+                <span style="background: #EBF6FA; color: var(--navy-dark); padding: 6px 14px; border-radius: 50px; font-weight: 700; font-size: 0.85rem;">
+                    2200 د.ل
+                </span>
+                <button type="button" class="btn-teal" onclick="openApplyModal('مصمم واجهات وتجربة مستخدم UI/UX')">
+                    تقديم الآن
+                </button>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<!-- نافذة منبثقة (Modal) للتقديم السريع على الوظيفة المختارة -->
+<div id="applyModal" style="display: none; position: fixed; inset: 0; background: rgba(29, 43, 79, 0.55); z-index: 999; align-items: center; justify-content: center; padding: 20px;">
+    <div class="theme-card" style="max-width: 520px; animation: fadeIn 0.25s ease;">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+            <h3 style="font-size: 1.4rem; font-weight: 800; color: var(--navy-dark);">
+                التقديم على: <span id="selectedJobTitle" style="color: var(--teal-primary);"></span>
+            </h3>
+            <button type="button" onclick="closeApplyModal()" style="background: none; border: none; font-size: 1.5rem; cursor: pointer; color: var(--text-muted);">&times;</button>
+        </div>
+
+        <form asp-controller="Home" asp-action="ApplyForJob" method="post" enctype="multipart/form-data" class="mvc-validated-form">
+            <input type="hidden" id="HiddenJobTitle" name="jobTitle" />
+
+            <div class="form-group">
+                <label for="ApplicantName">الاسم الكامل</label>
+                <input type="text" id="ApplicantName" name="FullName" class="form-control" placeholder="أدخل اسمك الثلاثي" required />
+                <span asp-validation-for="FullName" class="error"></span>
+            </div>
+
+            <div class="form-group">
+                <label for="ApplicantPhone">رقم الهاتف</label>
+                <input type="tel" id="ApplicantPhone" name="Phone" class="form-control" placeholder="09X-XXXXXXX" required />
+                <span asp-validation-for="Phone" class="error"></span>
+
+            </div>
+
+            <div class="form-group">
+                <label for="cvFile">إرفاق السيرة الذاتية (PDF / DOCX)</label>
+                <input type="file" id="cvFile" name="CvFile" accept=".pdf,.doc,.docx" class="form-control" style="padding: 9px 14px;" required />
+                <small id="fileNameDisplay" style="display: block; margin-top: 5px; font-weight: 600;"></small>
+            </div>
+
+            <div style="display: flex; gap: 12px; margin-top: 20px;">
+
+                <button type="submit" class="btn-teal" style="flex: 1;">إرسال الطلب</button>
+                <button type="button" class="btn-navy" onclick="closeApplyModal()">إلغاء</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        // فلترة فورية بالـ JavaScript عند الكتابة في مربع البحث
+        const searchInput = document.getElementById("searchKeyword");
+        const locationInput = document.getElementById("searchLocation");
+
+        function filterJobs() {
+            const keyword = searchInput.value.toLowerCase();
+            const loc = locationInput.value.toLowerCase();
+            const cards = document.querySelectorAll(".job-item-card");
+
+            cards.forEach(card => {
+                const title = card.querySelector(".job-title").textContent.toLowerCase();
+                const jobLoc = card.querySelector(".job-loc").textContent.toLowerCase();
+                const matchesTitle = title.includes(keyword);
+                const matchesLoc = jobLoc.includes(loc);
+
+                card.style.display = (matchesTitle && matchesLoc) ? "flex" : "none";
+            });
+        }
+
+        searchInput.addEventListener("input", filterJobs);
+        locationInput.addEventListener("input", filterJobs);
+
+        // فتح وإغلاق نافذة التقديم
+        function openApplyModal(jobTitle) {
+            document.getElementById("selectedJobTitle").textContent = jobTitle;
+            document.getElementById("HiddenJobTitle").value = jobTitle;
+            document.getElementById("applyModal").style.display = "flex";
+        }
+
+        function closeApplyModal() {
+            document.getElementById("applyModal").style.display = "none";
+        }
+    </script>
+}

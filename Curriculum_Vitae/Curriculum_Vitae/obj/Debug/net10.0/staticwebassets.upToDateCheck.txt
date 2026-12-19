@@ -1,4 +1,4 @@
-wwwroot\js\site.js
 wwwroot\css\style.css
+wwwroot\js\site.js
 D:\Curriculum_Vitae\Curriculum_Vitae\Curriculum_Vitae\wwwroot\css\style.css
 D:\Curriculum_Vitae\Curriculum_Vitae\Curriculum_Vitae\wwwroot\js\site.js

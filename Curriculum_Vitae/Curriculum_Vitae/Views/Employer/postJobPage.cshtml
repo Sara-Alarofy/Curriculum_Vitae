@@ -1,0 +1,134 @@
+﻿@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+@{
+    Layout = "EmployerLayout";
+}
+
+<div class="theme-card wide-card" style="max-width: 960px;">
+    <span class="decor-plus" style="top: 25px; left: 30px;">+</span>
+    <span class="decor-circle" style="top: 25px; right: 30px;"></span>
+
+    <!-- رأس الصفحة وزر إضافة وظيفة جديدة -->
+    <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 15px; margin-bottom: 28px;">
+        <div>
+            <h2 style="font-size: 1.85rem; font-weight: 800; color: var(--navy-dark); margin-bottom: 6px;">
+                الوظائف المنشورة
+            </h2>
+            <p style="color: var(--text-muted); margin: 0;">
+                إدارة شواغرك الوظيفية، متابعة أعداد المتقدمين، وتعديل أو حذف الإعلانات
+            </p>
+        </div>
+
+        <a asp-controller="Employer" asp-action="createJobPage" class="btn-navy" style="padding: 12px 22px; text-decoration: none;">
+            <i class="fa-solid fa-plus"></i> إضافة وظيفة جديدة
+        </a>
+    </div>
+
+    <!-- قائمة الوظائف -->
+    <div style="display: flex; flex-direction: column; gap: 16px;">
+
+        <!-- وظيفة 1 -->
+        <div class="employer-job-row" style="background: #FFFFFF; border: 2px solid #EBF6FA; border-radius: 18px; padding: 20px 24px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 18px;">
+            
+            <!-- بيانات الوظيفة -->
+            <div style="flex: 1; min-width: 240px;">
+                <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 8px;">
+                    <h3 style="font-size: 1.2rem; font-weight: 800; color: var(--navy-dark); margin: 0;">
+                        مطور برمجيات .NET MVC
+                    </h3>
+                    <span style="background: #E8F8F8; color: #1A8A8C; padding: 4px 12px; border-radius: 50px; font-size: 0.8rem; font-weight: 700;">
+                        نشطة
+                    </span>
+                </div>
+
+                <div style="display: flex; gap: 16px; flex-wrap: wrap; font-size: 0.9rem; color: var(--text-muted);">
+                    <span><i class="fa-solid fa-location-dot" style="color: #F5B841;"></i> بنغازي</span>
+                    <span><i class="fa-solid fa-briefcase" style="color: #2EB6B8;"></i> دوام كامل</span>
+                    <span><i class="fa-regular fa-calendar" style="color: #1D2B4F;"></i> نُشرت: 10/12/2026</span>
+                </div>
+            </div>
+
+            <!-- الجانب: عدد المتقدمين + أزرار التعديل والحذف -->
+            <div style="display: flex; align-items: center; gap: 14px; flex-wrap: wrap;">
+                
+                <!-- عداد المتقدمين في الجانب -->
+                <a asp-controller="Employer" asp-action="Applicants" asp-route-jobId="1"
+                   title="عرض قائمة المتقدمين"
+                   style="background: #FFF7E6; border: 1.5px solid #F5B841; color: var(--navy-dark); padding: 10px 16px; border-radius: 14px; text-decoration: none; display: flex; align-items: center; gap: 8px; font-weight: 800;">
+                    <i class="fa-solid fa-users" style="color: #E09F1F;"></i>
+                    <span>14 متقدم</span>
+                </a>
+
+                <!-- زر تعديل -->
+                <a asp-controller="Employer" asp-action="EditJob" asp-route-id="1"
+                   class="btn-teal"
+                   style="padding: 10px 16px; text-decoration: none; font-size: 0.9rem;">
+                    <i class="fa-solid fa-pen-to-square"></i> تعديل
+                </a>
+
+                <!-- زر حذف -->
+                <form asp-controller="Employer" asp-action="DeleteJob" asp-route-id="1" method="post" style="margin: 0;"
+                      onsubmit="return confirm('هل أنتِ متأكدة من حذف هذه الوظيفة؟');">
+                    <button type="submit"
+                            style="background: #FFF0F0; color: #C92A2A; border: 1.5px solid #FFC9C9; padding: 10px 16px; border-radius: 12px; font-weight: 700; font-size: 0.9rem; cursor: pointer; display: inline-flex; align-items: center; gap: 6px;">
+                        <i class="fa-solid fa-trash"></i> حذف
+                    </button>
+                </form>
+
+            </div>
+        </div>
+
+        <!-- وظيفة 2 -->
+        <div class="employer-job-row" style="background: #FFFFFF; border: 2px solid #EBF6FA; border-radius: 18px; padding: 20px 24px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 18px;">
+
+            <!-- بيانات الوظيفة -->
+            <div style="flex: 1; min-width: 240px;">
+                <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 8px;">
+                    <h3 style="font-size: 1.2rem; font-weight: 800; color: var(--navy-dark); margin: 0;">
+                        مصمم واجهات UI/UX
+                    </h3>
+                    <span style="background: #E8F8F8; color: #1A8A8C; padding: 4px 12px; border-radius: 50px; font-size: 0.8rem; font-weight: 700;">
+                        نشطة
+                    </span>
+                </div>
+
+                <div style="display: flex; gap: 16px; flex-wrap: wrap; font-size: 0.9rem; color: var(--text-muted);">
+                    <span><i class="fa-solid fa-location-dot" style="color: #F5B841;"></i> عن بُعد</span>
+                    <span><i class="fa-solid fa-briefcase" style="color: #2EB6B8;"></i> دوام جزئي</span>
+                    <span><i class="fa-regular fa-calendar" style="color: #1D2B4F;"></i> نُشرت: 05/12/2026</span>
+                </div>
+            </div>
+
+            <!-- الجانب: عدد المتقدمين + أزرار التعديل والحذف -->
+            <div style="display: flex; align-items: center; gap: 14px; flex-wrap: wrap;">
+
+                <!-- عداد المتقدمين في الجانب -->
+                <a asp-controller="Employer" asp-action="Applicants" asp-route-jobId="2"
+                   title="عرض قائمة المتقدمين"
+                   style="background: #FFF7E6; border: 1.5px solid #F5B841; color: var(--navy-dark); padding: 10px 16px; border-radius: 14px; text-decoration: none; display: flex; align-items: center; gap: 8px; font-weight: 800;">
+                    <i class="fa-solid fa-users" style="color: #E09F1F;"></i>
+                    <span>7 متقدمين</span>
+                </a>
+
+                <!-- زر تعديل -->
+                <a asp-controller="Employer" asp-action="EditJob" asp-route-id="2"
+                   class="btn-teal"
+                   style="padding: 10px 16px; text-decoration: none; font-size: 0.9rem;">
+                    <i class="fa-solid fa-pen-to-square"></i> تعديل
+                </a>
+
+                <!-- زر حذف -->
+                <form asp-controller="Employer" asp-action="DeleteJob" asp-route-id="2" method="post" style="margin: 0;"
+                      onsubmit="return confirm('هل أنتِ متأكدة من حذف هذه الوظيفة؟');">
+                    <button type="submit"
+                            style="background: #FFF0F0; color: #C92A2A; border: 1.5px solid #FFC9C9; padding: 10px 16px; border-radius: 12px; font-weight: 700; font-size: 0.9rem; cursor: pointer; display: inline-flex; align-items: center; gap: 6px;">
+                        <i class="fa-solid fa-trash"></i> حذف
+                    </button>
+                </form>
+
+            </div>
+        </div>
+
+    </div>
+</div>

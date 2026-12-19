@@ -1,11 +1,12 @@
 ﻿@*
     For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
 *@
+@model Curriculum_Vitae.Models.User
 @{
     Layout = "_HomeLayout";
 }
 
-<div class="theme-card">
+<div class="theme-card wide-card">
     <span class="decor-plus" style="top: 20px; left: 25px;">+</span>
     <span class="decor-circle" style="bottom: 20px; right: 25px;"></span>
 
@@ -16,16 +17,27 @@
         <h2 style="font-size: 1.8rem; font-weight: 800;">تسجيل الدخول</h2>
         <p style="color: var(--text-muted); font-size: 0.95rem;">أهلاً بعودتك! يرجى إدخال بيانات حسابك للمتابعة</p>
     </div>
+    @if (ViewBag.PasswordError != null)
+    {
+        <div class="alert-error-box"> @ViewBag.PasswordError </div>            
+    }
 
-    <form asp-controller="Account" asp-action="Login" method="post" class="mvc-validated-form">
+    <form asp-controller="Home" asp-action="loginPage" method="post" class="mvc-validated-form">
+        <div class="form-row">
+
         <div class="form-group">
             <label for="Email">البريد الإلكتروني</label>
             <input type="email" id="Email" name="Email" class="form-control" placeholder="name@example.com" required />
+            <span asp-validation-for="Email" class="error"></span> 
         </div>
 
         <div class="form-group">
             <label for="Password">كلمة المرور</label>
-            <input type="password" id="Password" name="Password" class="form-control" placeholder="••••••••" required />
+            <input type="password" id="Password" name="PassWord" class="form-control" placeholder="••••••••" required />
+            <span asp-validation-for="PassWord" class="error"></span>
+
+         </div>
+
         </div>
 
         <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 25px; font-size: 0.9rem;">
@@ -38,5 +50,8 @@
         <button type="submit" class="btn-navy" style="width: 100%; padding: 14px; font-size: 1.05rem;">
             دخول إلى الحساب
         </button>
+        <div style="text-align: center;margin-top:18px;font-size:0.95rem;color:var(--text-muted);">
+            <a asp-controller="Home" asp-action="createAccount" style="color:#2EB6B8; font-weight:700;text-decoration:none; margin-right:5px;">انشاء حساب </a>
+        </div>
     </form>
 </div>

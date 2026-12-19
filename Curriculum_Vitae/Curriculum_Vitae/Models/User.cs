@@ -22,12 +22,11 @@ namespace Curriculum_Vitae.Models
         public string   Phone  { get; set; }
 
         [Required]
-        [StringLength(100)]
-        public string PassWork { get; set; }
+        [StringLength(300)]
+        public string PassWord { get; set; }
 
-        [Required]
-        [StringLength(100)]
-        public string UserRole { get; set; }
+       // [StringLength(100)]
+        //public string UserRole { get; set; }
 
     }
 }

@@ -9,8 +9,9 @@
     <!-- استدعاء ملف الـ CSS من مجلد wwwroot -->
     <link rel="stylesheet" href="~/css/style.css" asp-append-version="true" />
 </head>
-@RenderBody();
+
 <body>
+
     <!-- الخلفية المنحنية والفقاعات المطابقة للصورة -->
     <div class="bg-blob-shape"></div>
     <div class="bg-bubble-1"></div>
@@ -22,12 +23,11 @@
             <a asp-controller="Home" asp-action="Index" class="brand-logo">
                 <i class="fa-solid fa-briefcase" style="color: #2EB6B8;"></i> مسار<span>التوظيف</span>
             </a>
-
+            <!-- ربط الصفحات   -->
             <ul class="nav-links">
-                <li><a asp-controller="Home" asp-action="Index">الرئيسية</a></li>
-                <li><a asp-controller="Jobs" asp-action="Apply">التقديم على وظيفة</a></li>
-                <li><a asp-controller="Jobs" asp-action="Create">إضافة وظيفة</a></li>
-                <li><a asp-controller="Account" asp-action="Login" class="btn-navy">تسجيل الدخول</a></li>
+                <li><a asp-controller="Home" asp-action="welcomePage">الرئيسية</a></li>
+
+                <li><a asp-controller="Home" asp-action="loginPage" class="btn-navy">تسجيل الدخول</a></li>
             </ul>
         </nav>
     </header>

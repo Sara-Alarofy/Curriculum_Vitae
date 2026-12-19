@@ -31,24 +31,44 @@ build_property._RazorSourceGeneratorDebug =
 build_property.EffectiveAnalysisLevelStyle = 10.0
 build_property.EnableCodeStyleSeverity = 
 
-[D:/Curriculum_Vitae/Curriculum_Vitae/Curriculum_Vitae/Views/Home/jobListedPage.cshtml]
-build_metadata.AdditionalFiles.TargetPath = Vmlld3NcSG9tZVxqb2JMaXN0ZWRQYWdlLmNzaHRtbA==
+[D:/Curriculum_Vitae/Curriculum_Vitae/Curriculum_Vitae/Views/Employer/createJobPage.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcRW1wbG95ZXJcY3JlYXRlSm9iUGFnZS5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/Curriculum_Vitae/Curriculum_Vitae/Curriculum_Vitae/Views/Employer/postJobPage.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcRW1wbG95ZXJccG9zdEpvYlBhZ2UuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/Curriculum_Vitae/Curriculum_Vitae/Curriculum_Vitae/Views/Home/createAccount.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcSG9tZVxjcmVhdGVBY2NvdW50LmNzaHRtbA==
 build_metadata.AdditionalFiles.CssScope = 
 
 [D:/Curriculum_Vitae/Curriculum_Vitae/Curriculum_Vitae/Views/Home/loginPage.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcSG9tZVxsb2dpblBhZ2UuY3NodG1s
 build_metadata.AdditionalFiles.CssScope = 
 
-[D:/Curriculum_Vitae/Curriculum_Vitae/Curriculum_Vitae/Views/Home/postJobPage.cshtml]
-build_metadata.AdditionalFiles.TargetPath = Vmlld3NcSG9tZVxwb3N0Sm9iUGFnZS5jc2h0bWw=
-build_metadata.AdditionalFiles.CssScope = 
-
 [D:/Curriculum_Vitae/Curriculum_Vitae/Curriculum_Vitae/Views/Home/welcomePage.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcSG9tZVx3ZWxjb21lUGFnZS5jc2h0bWw=
 build_metadata.AdditionalFiles.CssScope = 
 
+[D:/Curriculum_Vitae/Curriculum_Vitae/Curriculum_Vitae/Views/seeker/applicationStatusPage.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3Ncc2Vla2VyXGFwcGxpY2F0aW9uU3RhdHVzUGFnZS5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/Curriculum_Vitae/Curriculum_Vitae/Curriculum_Vitae/Views/seeker/jobListedPage.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3Ncc2Vla2VyXGpvYkxpc3RlZFBhZ2UuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/Curriculum_Vitae/Curriculum_Vitae/Curriculum_Vitae/Views/Shared/EmployerLayout.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXEVtcGxveWVyTGF5b3V0LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
 [D:/Curriculum_Vitae/Curriculum_Vitae/Curriculum_Vitae/Views/Shared/_HomeLayout.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXF9Ib21lTGF5b3V0LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/Curriculum_Vitae/Curriculum_Vitae/Curriculum_Vitae/Views/Shared/_seekerLayout.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXF9zZWVrZXJMYXlvdXQuY3NodG1s
 build_metadata.AdditionalFiles.CssScope = 
 
 [D:/Curriculum_Vitae/Curriculum_Vitae/Curriculum_Vitae/Views/Shared/_ValidationScriptsPartial.cshtml]

@@ -13,8 +13,8 @@ namespace Curriculum_Vitae.Models
         [StringLength(150)]
         public string jobTitle  { get; set; }
 
-        [Required]
-        [StringLength(10)]
+
+        [Range(0,100000)]       
         public double Salary { get; set; }
 
         [Required]
